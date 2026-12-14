@@ -8,9 +8,9 @@ import SideNav from './components/SideNav';
 function ShellInner({ children }) {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const isAuthPage = pathname === '/login' || pathname === '/register';
+  const isPublicPage = pathname === '/' || pathname === '/login' || pathname === '/register';
 
-  if (isAuthPage) {
+  if (isPublicPage) {
     return (
       <>
         <Navbar />

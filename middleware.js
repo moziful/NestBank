@@ -61,18 +61,9 @@ export function middleware(request) {
         return NextResponse.next();
     }
 
-    // 2. Root path redirect
+    // 2. Root path is the public landing page
     if (pathname === '/') {
-        if (!isSessionValid) {
-            return NextResponse.redirect(new URL('/login', request.url));
-        }
-        if (session.role === 'Admin') {
-            return NextResponse.redirect(new URL('/admin/overview', request.url));
-        } else if (session.role === 'Bank Staff') {
-            return NextResponse.redirect(new URL('/staff/overview', request.url));
-        } else {
-            return NextResponse.redirect(new URL('/overview', request.url));
-        }
+        return NextResponse.next();
     }
 
     // 3. Check role-restricted routes

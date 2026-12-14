@@ -181,11 +181,11 @@ export default function Navbar({ onMenuToggle, menuOpen = false }) {
         } catch { }
     }
 
-    // Hide or simplify navbar on auth pages
-    if (pathname === '/login' || pathname === '/register') {
+    // Simplify navbar on public landing and auth pages
+    if (pathname === '/' || pathname === '/login' || pathname === '/register') {
         return (
             <header className="z-40 shrink-0 bg-primary text-surface shadow-sm">
-                <div className="flex min-h-16 items-center justify-between gap-3 px-3 sm:px-6">
+                <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
                     <Link href="/" aria-label="NestBank" className="flex shrink-0 items-center gap-3">
                         <Image
                             src="/favicon.ico"
@@ -197,8 +197,50 @@ export default function Navbar({ onMenuToggle, menuOpen = false }) {
                         />
                         <span className="bank-name-outline text-xl font-bold tracking-tight sm:text-2xl">NestBank</span>
                     </Link>
-                    <div className="flex items-center gap-2 text-xs font-medium sm:gap-4 sm:text-sm">
-                        {pathname === '/login' ? (
+
+                    {pathname === '/' && (
+                        <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-surface/85">
+                            <a href="#features" className="hover:text-surface transition-colors">Features</a>
+                            <a href="#workspaces" className="hover:text-surface transition-colors">Workspaces</a>
+                            <a href="#security" className="hover:text-surface transition-colors">Security</a>
+                        </nav>
+                    )}
+
+                    <div className="flex items-center gap-2 text-xs font-medium sm:gap-3 sm:text-sm">
+                        <button
+                            type="button"
+                            onClick={toggleTheme}
+                            aria-label="Toggle theme"
+                            className="grid h-9 w-9 place-items-center rounded-md text-surface hover:bg-secondary cursor-pointer"
+                        >
+                            {(resolvedTheme ?? 'light') === 'dark' ? <FiSun className="h-4 w-4" /> : <FiMoon className="h-4 w-4" />}
+                        </button>
+
+                        {pathname === '/' ? (
+                            user ? (
+                                <Link
+                                    href={dashboardHref}
+                                    className="rounded-lg bg-accent px-4 py-2 text-xs font-semibold text-white hover:opacity-90 transition sm:text-sm"
+                                >
+                                    Go to Dashboard
+                                </Link>
+                            ) : (
+                                <>
+                                    <Link
+                                        href="/login"
+                                        className="rounded-lg border border-surface/30 px-3.5 py-2 text-xs font-semibold text-surface hover:bg-secondary transition sm:text-sm"
+                                    >
+                                        Sign In
+                                    </Link>
+                                    <Link
+                                        href="/register"
+                                        className="rounded-lg bg-accent px-3.5 py-2 text-xs font-semibold text-white hover:opacity-90 transition sm:text-sm"
+                                    >
+                                        Open Account
+                                    </Link>
+                                </>
+                            )
+                        ) : pathname === '/login' ? (
                             <Link href="/register" className="text-surface hover:text-accent underline">
                                 Register Account
                             </Link>
